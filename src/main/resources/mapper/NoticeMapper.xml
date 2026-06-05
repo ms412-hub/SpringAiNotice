@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="kopo.poly.mapper.INoticeMapper">
+
+    <insert id="insertNotice" parameterType="NoticeDTO">
+        INSERT INTO NOTICE
+        (
+            NOTICE_SEQ,TITLE, CONTENTS, USER_NAME, REG_DT
+        )
+        VALUES
+            (
+                NOTICE_INCR.NEXTVAL,#{title}, #{contents},#{userName},SYSDATE
+            )
+    </insert>
+
+        <select id="getNotice"  parameterType="NoticeDTO" resultType="NoticeDTO">
+            SELECT NOTICE_SEQ, TITLE, CONTENTS, USER_NAME, REG_DT FROM NOTICE
+            WHERE NOTICE_SEQ = #{noticeSeq}
+        </select>
+
+        <select id="getNoticeList" resultType="NoticeDTO">
+            SELECT NOTICE_SEQ, TITLE, CONTENTS, USER_NAME, REG_DT FROM NOTICE
+        </select>
+
+        <update id="updateNotice" parameterType="NoticeDTO">
+            UPDATE NOTICE
+            SET TITLE = #{title}, CONTENTS = #{contents}, USER_NAME = #{userName}
+            WHERE NOTICE_SEQ = #{noticeSeq}
+        </update>
+
+        <delete id="deleteNotice" parameterType="NoticeDTO">
+            DELETE FROM NOTICE
+            WHERE NOTICE_SEQ = #{noticeSeq}
+        </delete>
+
+
+</mapper>
