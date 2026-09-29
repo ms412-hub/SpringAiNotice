@@ -73,11 +73,14 @@ public class NoticeService implements INoticeService {
 
     @Override
     public List<NoticeDTO> selectNotice(NoticeDTO pDTO) throws Exception {
+
         String className = this.getClass().getName();
         log.info("{}.insert start!",className);
+
            List<NoticeDTO> rList = Optional.ofNullable(
             noticeMapper.getNoticeList()
         ).orElseGet(ArrayList::new);
+
         log.info("{}.insert End!",className);
         return rList;
 

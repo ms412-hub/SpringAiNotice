@@ -13,7 +13,6 @@ public interface INoticeMapper {
 
     void insertNotice(NoticeDTO pDTO) throws Exception;
     void updateNotice(NoticeDTO pDTO) throws Exception;
-    List<NoticeDTO> selectNotice() throws Exception;
     void deleteNotice(NoticeDTO pDTO) throws Exception;
 
 }
